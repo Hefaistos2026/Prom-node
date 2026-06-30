@@ -1,0 +1,12 @@
+#!/bin/bash
+# Promethium Daemon - Wrapper for promd with Promethium defaults
+
+DATADIR="${PROM_DATADIR:-$HOME/.prom}"
+
+# Find promd
+BITCOIND="$(dirname "$0")/../build/bin/promd"
+if [ ! -x "$BITCOIND" ]; then
+    BITCOIND="promd"
+fi
+
+exec "$BITCOIND" -datadir="$DATADIR" "$@"

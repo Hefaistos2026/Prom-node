@@ -1,0 +1,20 @@
+#!/bin/bash
+# Promethium CLI - Wrapper for prom-cli with Promethium defaults
+
+DATADIR="${PROM_DATADIR:-$HOME/.prom}"
+RPCPORT="${PROM_RPCPORT:-18105}"
+RPCUSER="${PROM_RPCUSER:-prom}"
+RPCPASS="${PROM_RPCPASS:-prom8004}"
+
+# Find prom-cli
+BITCOIN_CLI="$(dirname "$0")/../build/bin/prom-cli"
+if [ ! -x "$BITCOIN_CLI" ]; then
+    BITCOIN_CLI="prom-cli"
+fi
+
+exec "$BITCOIN_CLI" \
+    -datadir="$DATADIR" \
+    -rpcport="$RPCPORT" \
+    -rpcuser="$RPCUSER" \
+    -rpcpassword="$RPCPASS" \
+    "$@"
